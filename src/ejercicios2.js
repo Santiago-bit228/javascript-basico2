@@ -274,6 +274,11 @@ function obtenerParesHasta(limite) {
 	// Ejemplo: obtenerParesHasta(10) → [0, 2, 4, 6, 8, 10]
 	// Usa un bucle for o while.
 	// Tu código:
+	const pares = [];
+    for (let i = 0; i <= limite; i += 1) {
+        if (i % 2 === 0) pares.push(i);
+    }
+    return pares;
 }
 
 // Test 16:
@@ -284,6 +289,12 @@ function factorial(n) {
 	// Nota: factorial(0) = 1 por definición.
 	// Usa un bucle for o while.
 	// Tu código:
+	if (n === 0) return 1;
+    let resultado = 1;
+    for (let i = 1; i <= n; i++) {
+        resultado *= i;
+    }
+    return resultado;
 }
 
 // Test 17:
@@ -292,7 +303,12 @@ function buscarNumero(array, objetivo) {
 	// Devuelve true si el objetivo está en el array, false en caso contrario.
 	// Usa un bucle for para recorrer el array (no uses .includes()).
 	// Tu código:
-}
+	for (let i = 0; i < array.length; i++) {
+        if (array[i] === objetivo) return true;
+    }
+    return false;
+	}
+
 
 // Test 18:
 function obtenerPrimerosN(array, n) {
@@ -303,6 +319,12 @@ function obtenerPrimerosN(array, n) {
 	// NO uses .slice(), hazlo con un bucle.
 	// Ejemplo: obtenerPrimerosN([1,2,3,4,5], 3) → [1,2,3]
 	// Tu código:
+	const res = [];
+    if (n <= 0) return res;
+    for (let i = 0; i < n && i < array.length; i++) {
+        res.push(array[i]);
+    }
+    return res;
 }
 
 // ██████  NO MODIFICAR DESDE AQUÍ ███████████
