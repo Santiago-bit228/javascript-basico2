@@ -122,6 +122,10 @@ function validarContraseña(password) {
 	// De lo contrario, devuelve false.
 	// Pista: Usa métodos de string como .length, .includes(), o expresiones regulares simples.
 	// Tu código:
+	if (password.length < 8) return false;
+    if (!/[A-Z]/.test(password)) return false;
+    if (!/[0-9]/.test(password)) return false;
+    return true;
 }
 
 // Test 7:
@@ -134,6 +138,11 @@ function calcularIMC(peso, altura) {
 	// - 25 <= IMC < 30 → "Sobrepeso"
 	// - IMC >= 30 → "Obesidad"
 	// Tu código:
+	const imc = peso / (altura * altura);
+    if (imc < 18.5) return "Bajo peso";
+    if (imc < 25) return "Peso normal";
+    if (imc < 30) return "Sobrepeso";
+    return "Obesidad";
 }
 
 // Test 8:
@@ -142,6 +151,11 @@ function esMultiplo(num1, num2) {
 	// Devuelve true si num1 es múltiplo de num2 o viceversa.
 	// Ejemplo: esMultiplo(10, 5) → true, esMultiplo(7, 3) → false
 	// Tu código:
+	if (num2 !== 0 && num1 % num2 === 0) return true;
+    if (num1 !== 0 && num2 % num1 === 0) return true;
+    // cubrir caso 0 y 0
+    if (num1 === 0 && num2 === 0) return true;
+    return false;
 }
 
 // Test 9:
@@ -154,7 +168,29 @@ function obtenerEstacion(mes) {
 	// - Septiembre, Octubre, Noviembre → "Otoño"
 	// Si el mes no es válido, devuelve "Mes inválido"
 	// Tu código:
+	switch (mes) {
+        case 12:
+        case 1:
+        case 2:
+            return "Invierno";
+        case 3:
+        case 4:
+        case 5:
+            return "Primavera";
+        case 6:
+        case 7:
+        case 8:
+            return "Verano";
+        case 9:
+        case 10:
+        case 11:
+            return "Otoño";
+        default:
+            return "Mes inválido";
+    }
 }
+	
+
 
 // Test 10:
 function calcularPropina(total, porcentaje) {
@@ -163,6 +199,8 @@ function calcularPropina(total, porcentaje) {
 	// Ejemplo: calcularPropina(100, 15) → 15.00
 	// Pista: Usa toFixed(2) y luego convierte a número si es necesario.
 	// Tu código:
+	const monto = total * (porcentaje / 100);
+    return Number(monto.toFixed(2));
 }
 
 // ██████  STRINGS Y VALIDACIONES ████████████████████████
