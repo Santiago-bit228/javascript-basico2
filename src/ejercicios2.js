@@ -29,6 +29,21 @@ function clasificarTriangulo(lado1, lado2, lado3) {
 	// - "Escaleno" si todos los lados son diferentes
 	// - "No es triángulo" si no cumple la propiedad triangular
 	// Tu código:
+
+	if (
+        lado1 + lado2 <= lado3 ||
+        lado1 + lado3 <= lado2 ||
+        lado2 + lado3 <= lado1
+    ) {
+        return "No es triángulo";
+    }
+    if (lado1 === lado2 && lado2 === lado3) {
+        return "Equilátero";
+    }
+    if (lado1 === lado2 || lado1 === lado3 || lado2 === lado3) {
+        return "Isósceles";
+    }
+    return "Escaleno";
 }
 
 // Test 3:
@@ -40,7 +55,16 @@ function calcularDescuento(precio, esMiembro, esFinDeSemana) {
 	// - Si no cumple ninguna: sin descuento (0%)
 	// Devuelve el precio final después de aplicar el descuento.
 	// Tu código:
+	let descuento = 0;
+    if (esMiembro && esFinDeSemana) {
+        descuento = 0.30;
+    } else if (esMiembro || esFinDeSemana) {
+        descuento = 0.15;
+    }
+    return precio - precio * descuento;
 }
+
+
 
 // Test 4:
 function obtenerDiaSemana(numero) {
@@ -49,6 +73,24 @@ function obtenerDiaSemana(numero) {
 	// 1 = "Lunes", 2 = "Martes", ..., 7 = "Domingo"
 	// Si el número no está en el rango, devuelve "Día inválido"
 	// Tu código:
+	switch (numero) {
+        case 1:
+            return "Lunes";
+        case 2:
+            return "Martes";
+        case 3:
+            return "Miércoles";
+        case 4:
+            return "Jueves";
+        case 5:
+            return "Viernes";
+        case 6:
+            return "Sábado";
+        case 7:
+            return "Domingo";
+        default:
+            return "Día inválido";
+    }
 }
 
 // Test 5:
@@ -59,6 +101,13 @@ function esAnioBisiesto(anio) {
 	// EXCEPTO si es divisible por 100 (a menos que también sea divisible por 400).
 	// Ejemplos: 2000 → true, 1900 → false, 2024 → true, 2023 → false
 	// Tu código:
+	if (anio % 400 === 0) {
+        return true;
+    }
+    if (anio % 100 === 0) {
+        return false;
+    }
+    return anio % 4 === 0;
 }
 
 // ██████  OPERADORES LÓGICOS Y MATEMÁTICOS ████████████████████████
