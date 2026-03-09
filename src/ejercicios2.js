@@ -212,6 +212,9 @@ function esPalabraPalindroma(palabra) {
 	// y de derecha a izquierda (ignora mayúsculas/minúsculas).
 	// Ejemplo: "reconocer" → true, "hola" → false, "Ana" → true
 	// Tu código:
+	const normal = palabra.toLowerCase();
+    const inversa = normal.split("").reverse().join("");
+    return normal === inversa;
 }
 
 // Test 12:
@@ -221,7 +224,14 @@ function contarVocales(texto) {
 	// No distingue entre mayúsculas y minúsculas.
 	// Ejemplo: contarVocales("Hola Mundo") → 4
 	// Tu código:
+	let contador = 0;
+    const minus = texto.toLowerCase();
+    for (let i = 0; i < minus.length; i++) {
+        if ("aeiou".includes(minus[i])) contador++;
+    }
+    return contador;
 }
+
 
 // Test 13:
 function formatearNombre(nombre, apellido, mayusculas) {
@@ -232,7 +242,14 @@ function formatearNombre(nombre, apellido, mayusculas) {
 	// Ejemplo: formatearNombre("juan", "perez", true) → "JUAN PEREZ"
 	// Ejemplo: formatearNombre("juan", "perez", false) → "Juan Perez"
 	// Tu código:
+	if (mayusculas) {
+        return `${nombre.toUpperCase()} ${apellido.toUpperCase()}`;
+    }
+    const cap = (s) =>
+        s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+    return `${cap(nombre)} ${cap(apellido)}`;
 }
+
 
 // ██████  BUCLES BÁSICOS ████████████████████████
 
@@ -243,6 +260,11 @@ function sumarHasta(limite) {
 	// Ejemplo: sumarHasta(5) → 1+2+3+4+5 = 15
 	// Usa un bucle for o while.
 	// Tu código:
+	let suma = 0;
+    for (let i = 1; i <= limite; i++) {
+        suma += i;
+    }
+    return suma;
 }
 
 // Test 15:
